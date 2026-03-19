@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>指示マシン</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  background:black;
+  color:white;
+  text-align:center;
+  font-family:sans-serif;
+  overflow:hidden;
+}
+
+button{
+  font-size:20px;
+  padding:15px;
+  margin:10px;
+  border-radius:8px;
+  border:none;
+  background:#111;
+  color:white;
+  transition:0.2s;
+}
+button:hover{
+  background:#0af;
+  transform:scale(1.1);
+}
+
+.main{
+  font-size:28px;
+  margin-top:40px;
+  min-height:80px;
+  transition:0.3s;
+}
+
+.history{
+  margin-top:20px;
+  font-size:14px;
+  color:#aaa;
+  max-height:120px;
+  overflow:auto;
+}
+
+.flash{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:white;
+  opacity:0;
+  pointer-events:none;
+}
+
+.rare{
+  color:gold;
+  font-size:34px;
+  text-shadow:0 0 20px gold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💀 指示マシン</h1>
+
+<button onclick="randomCommand()">指示を受ける</button>
+
+<div class="main" id="result">ボタンを押せ</div>
+<div class="history" id="history"></div>
+<div class="flash" id="flash"></div>
+
+<script>
+
+const commands = [
+  "水を飲め","5分休憩しろ","姿勢を正せ","目を休めろ","深呼吸しろ",
+  "ストレッチしろ","スマホを置け","部屋を片付けろ","1分目を閉じろ",
+  "右に3回回れ","今すぐジャンプしろ","冷蔵庫を開けろ","壁を見つめろ",
+  "床と会話しろ","謎のポーズを取れ","意味もなく笑え","5秒フリーズしろ",
+  "見えない敵と戦え","ゲーム開始しろ","1戦だけやれ","10分プレイしろ",
+  "負けるまでやめるな","装備変えろ","新しいゲーム探せ","難易度上げろ",
+  "外に出ろ","何か食べろ","換気しろ","顔洗え","10分歩け","音楽流せ"
+];
+
+const rareCommands = [
+  "今すぐ10回回転しろ",
+  "叫べ（ただし心の中で）",
+  "この瞬間を記憶しろ",
+  "運命が動いた",
+  "神の指示：好きなことをしろ"
+];
+
+function randomCommand(){
+
+  result.classList.remove("rare");
+  result.innerText = "・・・";
+
+  flashEffect();
+  shake();
+
+  setTimeout(()=>{
+
+    let isRare = Math.random() < 0.05;
+
+    let r;
+    if(isRare){
+      r = rareCommands[Math.floor(Math.random()*rareCommands.length)];
+      result.classList.add("rare");
+    } else {
+      r = commands[Math.floor(Math.random()*commands.length)];
+    }
+
+    result.innerText = r;
+    addHistory(r);
+
+  },500);
+}
+
+function addHistory(text){
+  let div = document.createElement("div");
+  div.innerText = text;
+  history.prepend(div);
+}
+
+function flashEffect(){
+  flash.style.opacity = 1;
+  setTimeout(()=>flash.style.opacity = 0, 100);
+}
+
+function shake(){
+  document.body.style.transform = "translate(5px,5px)";
+  setTimeout(()=>document.body.style.transform = "translate(-5px,-5px)",50);
+  setTimeout(()=>document.body.style.transform = "translate(0,0)",100);
+}
+
+</script>
+
+</body>
+</html>
